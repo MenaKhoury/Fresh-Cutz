@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Cutz Lawn Care | Chicago's Trusted Lawn & Landscape Experts</title>
+<meta name="description" content="Fresh Cutz Lawn Care LLC — Chicago's highest-rated lawn care and landscaping company. Lawn mowing, cleanups, sod, pavers, mulching & more. Serving the Northwest Side and surrounding suburbs.">
+<meta name="keywords" content="lawn care Chicago, landscaping Chicago, lawn mowing Chicago, lawn cleanup Chicago, sod installation Chicago, mulching Chicago, Fresh Cutz Lawn Care">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --green: #2d5016;
+    --green-mid: #3d6b1e;
+    --green-light: #5a8c2a;
+    --cream: #f5f0e8;
+    --cream-dark: #ede6d8;
+    --earth: #8b6914;
+    --earth-light: #c49a2a;
+    --white: #ffffff;
+    --text: #1a1a1a;
+    --text-light: #555;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ───── NAV ───── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 48px;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(45,80,22,0.1);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,.08); }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.3rem;
+    color: var(--green);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--earth); }
+
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: .875rem;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: .3px;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+
+  .nav-cta {
+    background: var(--green);
+    color: var(--white) !important;
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-weight: 500 !important;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--green-mid) !important; color: var(--white) !important; }
+
+  /* ───── HERO ───── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 100% 50%, rgba(90,140,42,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(196,154,42,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-text {
+    padding: 80px 48px 80px 80px;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green);
+    color: var(--white);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: .75rem;
+    font-weight: 500;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .hero-badge::before {
+    content: '★★★★★';
+    font-size: .7rem;
+    letter-spacing: 1px;
+    color: var(--earth-light);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--green);
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--earth);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    max-width: 440px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--green);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: .95rem;
+    transition: background .2s, transform .15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--green-mid); transform: translateY(-1px); }
+
+  .btn-outline {
+    border: 2px solid var(--green);
+    color: var(--green);
+    padding: 13px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: .95rem;
+    transition: all .2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--green); color: var(--white); }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(45,80,22,0.15);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--green);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--earth); }
+  .stat-label {
+    font-size: .8rem;
+    color: var(--text-light);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-top: 4px;
+  }
+
+  /* Hero image panel */
+  .hero-image {
+    height: 100vh;
+    background:
+      linear-gradient(160deg, rgba(45,80,22,0.3) 0%, rgba(45,80,22,0.05) 60%),
+      url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80') center/cover no-repeat;
+    position: relative;
+  }
+
+  .hero-image-card {
+    position: absolute;
+    bottom: 80px;
+    left: -32px;
+    background: var(--white);
+    padding: 20px 24px;
+    border-radius: 8px;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.14);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 260px;
+  }
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--cream);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .card-text strong {
+    display: block;
+    font-size: .9rem;
+    color: var(--green);
+    font-weight: 600;
+  }
+  .card-text span { font-size: .78rem; color: var(--text-light); }
+
+  /* ───── TRUST BAR ───── */
+  .trust-bar {
+    background: var(--green);
+    color: var(--white);
+    padding: 18px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: .85rem;
+    font-weight: 500;
+    letter-spacing: .3px;
+  }
+  .trust-item::before {
+    content: '✓';
+    background: rgba(255,255,255,0.2);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ───── SERVICES ───── */
+  .section {
+    padding: 100px 80px;
+  }
+  .section-label {
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--earth);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 900;
+    color: var(--green);
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -.5px;
+  }
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .service-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 36px 32px;
+    border: 1px solid rgba(45,80,22,0.08);
+    transition: transform .25s, box-shadow .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green-light), var(--earth));
+    opacity: 0;
+    transition: opacity .25s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,.09); }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon { font-size: 2rem; margin-bottom: 18px; display: block; }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+  .service-desc { font-size: .875rem; color: var(--text-light); line-height: 1.65; font-weight: 300; }
+
+  /* ───── WHY US ───── */
+  .why-section {
+    background: var(--green);
+    color: var(--white);
+    padding: 100px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .why-section::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .why-section .section-label { color: var(--earth-light); }
+  .why-section .section-title { color: var(--white); }
+  .why-section .section-sub { color: rgba(255,255,255,0.7); max-width: 480px; }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 56px;
+  }
+  .why-item {
+    display: flex;
+    gap: 20px;
+    padding: 28px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .why-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--earth-light);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 36px;
+  }
+  .why-content h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+  .why-content p {
+    font-size: .85rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ───── REVIEWS ───── */
+  .reviews-section { background: var(--cream-dark); padding: 100px 80px; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 56px;
+  }
+  .review-card {
+    background: var(--white);
+    padding: 32px;
+    border-radius: 8px;
+    border: 1px solid rgba(45,80,22,0.08);
+  }
+  .review-stars { color: var(--earth); font-size: .85rem; letter-spacing: 2px; margin-bottom: 16px; }
+  .review-text {
+    font-size: .9rem;
+    color: var(--text);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .review-author {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .review-source {
+    font-size: .75rem;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  /* ───── CONTACT ───── */
+  .contact-section {
+    padding: 100px 80px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info { }
+  .contact-detail {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(45,80,22,0.1);
+  }
+  .contact-detail:first-of-type { margin-top: 40px; padding-top: 0; border-top: none; }
+  .contact-icon {
+    font-size: 1.3rem;
+    width: 44px;
+    height: 44px;
+    background: var(--cream-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-label { font-size: .75rem; font-weight: 600; color: var(--earth); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 4px; }
+  .contact-value { font-size: 1rem; color: var(--text); font-weight: 400; }
+  .contact-value a { color: var(--green); text-decoration: none; }
+  .contact-value a:hover { text-decoration: underline; }
+
+  /* Form */
+  .contact-form { }
+  .contact-form h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 28px;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    border: 1.5px solid rgba(45,80,22,0.2);
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    color: var(--text);
+    background: var(--white);
+    outline: none;
+    transition: border-color .2s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--green); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  .form-submit {
+    background: var(--green);
+    color: var(--white);
+    border: none;
+    padding: 14px 36px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .2s;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .form-submit:hover { background: var(--green-mid); }
+
+  /* ───── FOOTER ───── */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,0.6);
+    padding: 48px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--earth-light); }
+  footer p { font-size: .8rem; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: rgba(255,255,255,0.5); font-size: .8rem; text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--white); }
+
+  /* ───── MOBILE ───── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+
+    .hero { grid-template-columns: 1fr; }
+    .hero-text { padding: 100px 24px 48px; }
+    .hero-image { height: 50vh; }
+    .hero-image-card { display: none; }
+
+    .section, .reviews-section, .why-section { padding: 72px 24px; }
+    .services-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+
+    .contact-section { grid-template-columns: 1fr; padding: 72px 24px; gap: 48px; }
+    .form-row { grid-template-columns: 1fr; }
+
+    .trust-bar { gap: 24px; padding: 18px 24px; }
+    footer { padding: 36px 24px; flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+  }
+
+  /* Scroll animation */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Fresh <span>Cutz</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Free Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">5.0 Stars · 77 Google Reviews</div>
+    <h1>Your Lawn,<br><em>Perfectly</em><br>Done.</h1>
+    <p class="hero-sub">Chicago's most trusted lawn care crew. We show up on time, charge fair prices, and treat your yard like it's our own.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get a Free Quote</a>
+      <a href="tel:8728884224" class="btn-outline">Call (872) 888-4224</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">5.0<span>★</span></div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div>
+        <div class="stat-num">77<span>+</span></div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div>
+        <div class="stat-num">7<span>+</span></div>
+        <div class="stat-label">Years in Chicago</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-image">
+    <div class="hero-image-card">
+      <div class="card-icon">🌿</div>
+      <div class="card-text">
+        <strong>Next-day availability</strong>
+        <span>Fast quotes, faster service</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">Licensed & Insured</div>
+  <div class="trust-item">Free Estimates</div>
+  <div class="trust-item">Same-Week Service</div>
+  <div class="trust-item">Serving Chicago & Suburbs</div>
+  <div class="trust-item">5-Star Rated on Google</div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-label">What We Do</div>
+  <div class="section-title">Full-Service Lawn<br>& Landscape Care</div>
+  <p class="section-sub">From weekly mowing to full backyard transformations — Dan and the Fresh Cutz crew handle it all.</p>
+
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <span class="service-icon">✂️</span>
+      <div class="service-name">Lawn Mowing & Edging</div>
+      <p class="service-desc">Regular mowing, precision edging, and cleanup for a consistently sharp look. Weekly, bi-weekly, or one-time cuts available.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🍂</span>
+      <div class="service-name">Yard Cleanups</div>
+      <p class="service-desc">Spring and fall cleanups to clear out leaves, debris, dead growth, and winter damage. We leave the property spotless.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🌱</span>
+      <div class="service-name">Sod & Seeding</div>
+      <p class="service-desc">Transform bare, patchy, or weed-heavy lawns. Dan will assess, recommend, and deliver a lush green result that lasts.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🪨</span>
+      <div class="service-name">Mulching & Beds</div>
+      <p class="service-desc">Fresh mulch application and garden bed maintenance to keep your landscaping looking sharp and your plants healthy.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🌿</span>
+      <div class="service-name">Shrub & Bush Trimming</div>
+      <p class="service-desc">Tidy trimming and shaping for bushes, shrubs, and hedges. We keep your landscaping structured and well-defined.</p>
+    </div>
+    <div class="service-card fade-up">
+      <span class="service-icon">🏡</span>
+      <div class="service-name">Property Maintenance</div>
+      <p class="service-desc">Ongoing care packages for rental properties, businesses, and homeowners who want a worry-free, always-tidy yard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="about">
+  <div class="section-label">Why Fresh Cutz</div>
+  <div class="section-title">The Crew Your<br>Neighbors Trust</div>
+  <p class="section-sub">We've been taking care of Chicago lawns since 2018. Here's what makes us different.</p>
+
+  <div class="why-grid">
+    <div class="why-item fade-up">
+      <div class="why-num">01</div>
+      <div class="why-content">
+        <h3>Dan responds fast — really fast</h3>
+        <p>Multiple customers report getting an estimate within hours of reaching out. No waiting around for days. You'll hear back the same day.</p>
+      </div>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">02</div>
+      <div class="why-content">
+        <h3>Fair, transparent pricing</h3>
+        <p>No surprise fees. No upsells. You get a straight quote and that's what you pay. Customers consistently mention our prices as the most competitive around.</p>
+      </div>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">03</div>
+      <div class="why-content">
+        <h3>He goes above & beyond</h3>
+        <p>Dan once bought sprinkler supplies himself and just asked for reimbursement. That's the kind of person you're hiring — someone who actually cares about your property.</p>
+      </div>
+    </div>
+    <div class="why-item fade-up">
+      <div class="why-num">04</div>
+      <div class="why-content">
+        <h3>Lawn photos after every visit</h3>
+        <p>Dan sends photos after every service so you can see exactly what was done — even if you weren't home. No guessing, full peace of mind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="section-label">Real Customers</div>
+  <div class="section-title">What Chicago<br>Homeowners Say</div>
+  <p class="section-sub">5.0 stars on Google. Here's what people are actually saying.</p>
+
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Dan and his team are very amicable and professional. They did an amazing job all around, great communication and clean looking work. I completely recommend this company."</p>
+      <div class="review-author">Happy Homeowner</div>
+      <div class="review-source">Google Review</div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Dan was wonderful to work with! He provided me with an estimate within 4 hours. His team came out the next day and completed the project within two hours. I 100% recommend him!"</p>
+      <div class="review-author">Verified Customer</div>
+      <div class="review-source">Google Review</div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"My front lawn was 90% weeds. Dan said he could save it — and proved it. He de-thatched, leveled, added peat moss and grass seed. After 4 weeks my lawn looks better than ever!"</p>
+      <div class="review-author">Northwest Side Resident</div>
+      <div class="review-source">Google Review</div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"He sends pictures of the lawn every time he finishes. He even went out of his way to set up timed sprinklers and just had me reimburse him. Who does that? It's been a really good experience."</p>
+      <div class="review-author">Property Owner</div>
+      <div class="review-source">Google Review</div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"We started using Fresh Cutz last year and continued this year. Some other companies are ridiculously pushy and expensive and don't do half as much. Fresh Cutz team is on it right away for extremely reasonable prices."</p>
+      <div class="review-author">Returning Customer</div>
+      <div class="review-source">Google Review</div>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Dan is great! I hired him to remove grass from my back yard and he did it the next day for a good price. Super nice guy, too. He'll be my go-to for all future landscape-related needs."</p>
+      <div class="review-author">Chicago Homeowner</div>
+      <div class="review-source">Google Review</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-info">
+    <div class="section-label">Get in Touch</div>
+    <div class="section-title">Free Estimate,<br>No Obligation</div>
+    <p class="section-sub">Tell us about your yard and we'll get back to you the same day. Most jobs start within the week.</p>
+
+    <div class="contact-detail">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-label">Phone</div>
+        <div class="contact-value"><a href="tel:8728884224">(872) 888-4224</a></div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value"><a href="mailto:freshcutzlawncare2018@gmail.com">freshcutzlawncare2018@gmail.com</a></div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-label">Service Area</div>
+        <div class="contact-value">Chicago & surrounding suburbs<br>Northwest Side & beyond</div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-icon">🕐</div>
+      <div>
+        <div class="contact-label">Hours</div>
+        <div class="contact-value">Monday – Sunday: 8am – 8pm</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <h3>Request a Free Quote</h3>
+    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" name="first_name" placeholder="John" required>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" name="last_name" placeholder="Smith">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" name="phone" placeholder="(773) 555-0100">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="you@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select name="service">
+          <option value="">— Select a service —</option>
+          <option>Lawn Mowing & Edging</option>
+          <option>Yard Cleanup</option>
+          <option>Sod or Seeding</option>
+          <option>Mulching & Garden Beds</option>
+          <option>Shrub & Bush Trimming</option>
+          <option>Property Maintenance</option>
+          <option>Other / Not Sure</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell Us About Your Yard</label>
+        <textarea name="message" placeholder="Property size, what needs doing, any special requests..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send My Request →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Fresh <span>Cutz</span> Lawn Care</div>
+  <p>© 2025 Fresh Cutz Lawn Care LLC · Chicago, IL</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="tel:8728884224">(872) 888-4224</a>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Fade-up on scroll
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  fadeEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
